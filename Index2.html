@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRANSFORMASI GEOMETRI - Legenda Teluk Naga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-abyss: #050b14;
+      --bg-deep: #0b1628;
+      --gold-primary: #f59e0b;
+      --gold-light: #fde68a;
+      --emerald-dragon: #10b981;
+      --crimson-dragon: #ef4444;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-abyss);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #091526 0%, #040811 100%);
+    }
+
+    .font-dragon {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Animasi Kabut & Partikel Teluk Naga */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.35), inset 0 0 10px rgba(245, 158, 11, 0.2); }
+      50% { box-shadow: 0 0 32px rgba(245, 158, 11, 0.65), inset 0 0 16px rgba(245, 158, 11, 0.35); }
+    }
+
+    @keyframes cardDeal {
+      0% { opacity: 0; transform: translateY(30px) scale(0.9) rotateY(25deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+
+    @keyframes shakeHit {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .animate-deal {
+      animation: cardDeal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-shake {
+      animation: shakeHit 0.45s ease-in-out;
+    }
+
+    /* Kartu Poker Naga */
+    .dragon-card {
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+      user-select: none;
+    }
+
+    .dragon-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      z-index: 20;
+    }
+
+    .dragon-card.selected {
+      transform: translateY(-18px) scale(1.05);
+      box-shadow: 0 14px 28px rgba(245, 158, 11, 0.45), 0 0 0 3px #fbbf24;
+      z-index: 25;
+    }
+
+    /* Gulungan Kuno */
+    .scroll-parchment {
+      background: linear-gradient(145deg, rgba(15, 29, 48, 0.92), rgba(9, 18, 32, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(253, 230, 138, 0.15);
+    }
+
+    /* Tombol Emas Naga */
+    .btn-dragon-gold {
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%);
+      color: #090d16;
+      font-weight: 800;
+      border: 1px solid #fde68a;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-dragon-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.55);
+      filter: brightness(1.08);
+    }
+
+    .btn-dragon-gold:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-dragon-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- TOP NAVIGATION BAR (Muncul di Halaman 2, 3, 4) -->
+  <header id="top-nav" class="hidden sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-amber-500/25 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo(1)">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-red-700 flex items-center justify-center shadow-lg border border-amber-300/50">
+          <span class="text-lg">🐉</span>
+        </div>
+        <div>
+          <h1 class="font-dragon text-sm sm:text-base font-bold text-amber-400 tracking-wider leading-tight">TRANSFORMASI GEOMETRI</h1>
+          <p class="text-[11px] text-slate-400">Legenda Teluk Naga</p>
+        </div>
+      </div>
+
+      <!-- Stepper Navigasi -->
+      <nav class="flex items-center gap-1 sm:gap-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button onclick="navigateTo(1)" id="nav-btn-1" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">
+          1. Sampul
+        </button>
+        <button onclick="navigateTo(2)" id="nav-btn-2" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">
+          2. Tujuan
+        </button>
+        <button onclick="navigateTo(3)" id="nav-btn-3" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">
+          3. Materi & Peluang
+        </button>
+        <button onclick="navigateTo(4)" id="nav-btn-4" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">
+          4. Arena Poker
+        </button>
+      </nav>
+
+      <!-- Audio Toggle -->
+      <button id="btn-sound" onclick="toggleSound()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/30 text-amber-300 text-xs font-semibold hover:bg-slate-800 transition flex items-center gap-1.5" title="Suara Efek Naga">
+        <span id="sound-icon">🔊</span>
+        <span class="hidden sm:inline" id="sound-label">Suara Aktif</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow flex flex-col">
+
+    <!-- =========================================================
+         HALAMAN 1: COVER / LAYAR JUDUL
+    ========================================================== -->
+    <section id="page-1" class="page-section flex-grow flex items-center justify-center relative px-4 py-10 overflow-hidden">
+      <!-- Dekorasi Ornamen Latar Teluk Naga (SVG) -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-25">
+        <svg class="w-full h-full" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="600" cy="400" r="320" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="10 10"/>
+          <circle cx="600" cy="400" r="240" stroke="#10b981" stroke-width="1" stroke-dasharray="4 8"/>
+          <path d="M0 680 Q 300 610, 600 680 T 1200 680 L 1200 800 L 0 800 Z" fill="url(#bayGrad)"/>
+          <path d="M0 720 Q 350 650, 700 720 T 1200 700 L 1200 800 L 0 800 Z" fill="url(#bayGrad2)"/>
+          <defs>
+            <linearGradient id="bayGrad" x1="600" y1="600" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0d9488" stop-opacity="0.4"/>
+              <stop offset="1" stop-color="#040811" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="bayGrad2" x1="600" y1="650" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f59e0b" stop-opacity="0.25"/>
+              <stop offset="1" stop-color="#040811" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="max-w-4xl w-full text-center relative z-10 space-y-7">
+        <!-- Emblem Naga Mistis -->
+        <div class="inline-flex flex-col items-center animate-float">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-amber-500/20 via-emerald-900/30 to-slate-950 border-2 border-amber-400/70 flex items-center justify-center animate-glow relative">
+            <svg class="w-20 h-20 text-amber-400" viewBox="0 0 100 100" fill="none">
+              <!-- Simbol Naga & Sumbu Koordinat -->
+              <line x1="50" y1="8" x2="50" y2="92" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <line x1="8" y1="50" x2="92" y2="50" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M50 16 C68 16, 82 30, 82 48 C82 66, 65 80, 48 80 C34 80, 24 70, 24 56 C24 44, 34 36, 46 36 C55 36, 62 43, 62 52 C62 59, 56 64, 49 64" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="49" cy="50" r="4" fill="#ef4444"/>
+              <polygon points="50,10 46,18 54,18" fill="#fbbf24"/>
+            </svg>
+            <span class="absolute -bottom-3 px-3 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold tracking-widest uppercase">
+              Edisi Teluk Naga
+            </span>
+          </div>
+        </div>
+
+        <!-- Judul Utama -->
+        <div class="space-y-3">
+          <p class="text-emerald-400 font-semibold tracking-[0.25em] uppercase text-xs sm:text-sm">
+            Petualangan Matematika & Strategi Kartu
+          </p>
+          <h1 class="font-dragon text-4xl sm:text-6xl md:text-7xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 drop-shadow-[0_5px_20px_rgba(245,158,11,0.35)]">
+            TRANSFORMASI GEOMETRI
+          </h1>
+          <h2 class="font-dragon text-lg sm:text-2xl text-slate-200 font-semibold">
+            Legenda Teluk Naga: Duel Kartu Empat Penjaga
+          </h2>
+          <p class="max-w-2xl mx-auto text-slate-400 text-sm sm:text-base leading-relaxed pt-2">
+            Kuasai kekuatan empat naga penjaga teluk—<span class="text-red-400 font-semibold">Translasi</span>, 
+            <span class="text-sky-400 font-semibold">Refleksi</span>, 
+            <span class="text-emerald-400 font-semibold">Rotasi</span>, dan 
+            <span class="text-purple-400 font-semibold">Dilatasi</span>. 
+            Susun kombinasi kartu bergaya Poker untuk memindahkan posisi naga dan menaklukkan tantangan fungsi di Teluk Naga!
+          </p>
+        </div>
+
+        <!-- Kartu Preview 4 Elemen Naga -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
+          <div class="bg-slate-900/75 border border-red-500/35 rounded-2xl p-3 text-center backdrop-blur-sm">
+            <div class="text-2xl mb-1">🐉</div>
+            <div class="text-xs font-bold text-red-400">Naga Api</div>
+            <div class="text-[11px] text-slate-400">Translasi (Geser)</div>
+          </div>
+          <div class="bg-slate-900/75 border border-sky-500/35 rounded-2xl p-3 text-center backdrop-blur-sm">
+            <div class="text-2xl mb-1">🌊</div>
+            <div class="text-xs font-bold text-sky-400">Naga Tirta</div>
+            <div class="text-[11px] text-slate-400">Refleksi (Cermin)</div>
+          </div>
+          <div class="bg-slate-900/75 border border-emerald-500/35 rounded-2xl p-3 text-center backdrop-blur-sm">
+            <div class="text-2xl mb-1">🌪️</div>
+            <div class="text-xs font-bold text-emerald-400">Naga Bayu</div>
+            <div class="text-[11px] text-slate-400">Rotasi (Putar)</div>
+          </div>
+          <div class="bg-slate-900/75 border border-purple-500/35 rounded-2xl p-3 text-center backdrop-blur-sm">
+            <div class="text-2xl mb-1">💎</div>
+            <div class="text-xs font-bold text-purple-400">Naga Mustika</div>
+            <div class="text-[11px] text-slate-400">Dilatasi (Skala)</div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Utama -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="startAdventure()" class="btn-dragon-gold px-8 py-4 rounded-2xl text-base sm:text-lg tracking-wide flex items-center gap-3 cursor-pointer">
+            <span>⚔️ Mulai Petualangan</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+          <button onclick="navigateTo(4)" class="px-6 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/35 text-amber-300 font-semibold text-sm sm:text-base transition cursor-pointer">
+            🃏 Langsung ke Arena Poker
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HALAMAN 2: TUJUAN PEMBELAJARAN
+    ========================================================== -->
+    <section id="page-2" class="page-section hidden flex-grow max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
+      <div class="text-center space-y-2">
+        <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold tracking-wider uppercase">
+          Gulungan Kebijaksanaan I
+        </span>
+        <h2 class="font-dragon text-3xl sm:text-4xl font-bold text-amber-400">Tujuan Pembelajaran</h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+          Sebelum menantang para Naga Penjaga Teluk, pahami target penguasaan ilmu yang akan kamu capai dalam ekspedisi ini.
+        </p>
+      </div>
+
+      <!-- Kartu Tujuan Pembelajaran -->
+      <div class="scroll-parchment rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex items-center gap-3 border-b border-amber-500/20 pb-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-2xl">
+            📜
+          </div>
+          <div>
+            <h3 class="font-dragon text-xl font-bold text-amber-200">Kompetensi Dasar Penjelajah Teluk Naga</h3>
+            <p class="text-xs text-slate-400">Transformasi Geometri & Transformasi Fungsi Aljabar</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Tujuan 1 -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-red-500/40 rounded-2xl p-5 transition flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 font-dragon font-bold flex items-center justify-center shrink-0 border border-red-500/30">
+              01
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-red-300 text-base">Memahami Konsep Translasi (Pergeseran)</h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Siswa mampu menentukan bayangan suatu titik $(x, y)$ maupun fungsi $y = f(x)$ akibat pergeseran sejauh vektor $T(a, b)$ secara tepat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tujuan 2 -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-sky-500/40 rounded-2xl p-5 transition flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 font-dragon font-bold flex items-center justify-center shrink-0 border border-sky-500/30">
+              02
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-sky-300 text-base">Menganalisis Refleksi (Pencerminan)</h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Siswa mampu menentukan hasil pencerminan titik dan kurva terhadap sumbu-$X$, sumbu-$Y$, garis $y = x$, dan garis $y = -x$.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tujuan 3 -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-5 transition flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 font-dragon font-bold flex items-center justify-center shrink-0 border border-emerald-500/30">
+              03
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-emerald-300 text-base">Menerapkan Rotasi (Perputaran)</h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Siswa mampu menghitung koordinat bayangan hasil rotasi terhadap titik pusat $O(0,0)$ sebesar sudut istimewa ($90^\circ, -90^\circ, 180^\circ$).
+              </p>
+            </div>
+          </div>
+
+          <!-- Tujuan 4 -->
+          <div class="bg-slate-900/80 border border-slate-800 hover:border-purple-500/40 rounded-2xl p-5 transition flex gap-4">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 font-dragon font-bold flex items-center justify-center shrink-0 border border-purple-500/30">
+              04
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-purple-300 text-base">Menghitung Dilatasi & Komposisi</h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Siswa mampu menentukan bayangan akibat perkalian skala $[O, k]$ serta menyusun strategi komposisi transformasi dan peluang kartu untuk menyelesaikan masalah.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Misi Game -->
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🎯</span>
+            <p class="text-xs sm:text-sm text-amber-100">
+              <strong>Misi Utama:</strong> Taklukkan 4 Penjaga Teluk Naga dengan menggabungkan ketepatan rumus transformasi dan kombinasi kartu Poker terbaik!
+            </p>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="navigateTo(1)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">
+            ← Kembali ke Sampul
+          </button>
+          <button onclick="navigateTo(3)" class="btn-dragon-gold px-6 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
+            <span>Lanjut ke Materi & Peluang Kartu</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HALAMAN 3: MATERI TRANSFORMASI, PELUANG KARTU & CONTOH SOAL
+    ========================================================== -->
+    <section id="page-3" class="page-section hidden flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+      <div class="text-center space-y-2">
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold tracking-wider uppercase">
+          Kitab Naga & Strategi Dek
+        </span>
+        <h2 class="font-dragon text-3xl sm:text-4xl font-bold text-amber-400">Materi, Peluang Kartu & Contoh Soal</h2>
+        <p class="text-slate-400 text-sm max-w-2xl mx-auto">
+          Pelajari mantra empat transformasi geometri/fungsi, aturan kombinasi Poker Teluk Naga, serta analisis peluang penarikan kartu.
+        </p>
+      </div>
+
+      <!-- Tab Selector Materi -->
+      <div class="flex flex-wrap justify-center gap-2">
+        <button onclick="switchMateriTab('transformasi')" id="tab-transformasi" class="materi-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-lg transition">
+          1. Rumus Transformasi & Fungsi
+        </button>
+        <button onclick="switchMateriTab('peluang')" id="tab-peluang" class="materi-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-500/40 transition">
+          2. Peluang & Kombinasi Poker Naga
+        </button>
+        <button onclick="switchMateriTab('contoh')" id="tab-contoh" class="materi-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-500/40 transition">
+          3. Contoh Soal & Pembahasan
+        </button>
+      </div>
+
+      <!-- KONTEN TAB 1: RUMUS TRANSFORMASI -->
+      <div id="content-transformasi" class="materi-content scroll-parchment rounded-3xl p-6 space-y-6">
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Translasi -->
+          <div class="bg-slate-900/90 border border-red-500/35 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-dragon font-bold text-red-400 text-lg flex items-center gap-2">🐉 1. Translasi (Naga Api)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 font-mono">T(a, b)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Memindahkan setiap titik sejauh $a$ satuan secara horizontal dan $b$ satuan secara vertikal.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3 font-mono text-xs sm:text-sm text-amber-300 space-y-1 border border-slate-800">
+              <div>• Titik: A(x, y) → A'(x + a, y + b)</div>
+              <div>• Fungsi: y = f(x) → y' = f(x - a) + b</div>
+            </div>
+          </div>
+
+          <!-- Refleksi -->
+          <div class="bg-slate-900/90 border border-sky-500/35 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-dragon font-bold text-sky-400 text-lg flex items-center gap-2">🌊 2. Refleksi (Naga Tirta)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-mono">M_garis</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Mencerminkan titik atau kurva terhadap sumbu/garis cermin di permukaan air Teluk Naga.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3 font-mono text-xs text-sky-200 space-y-1 border border-slate-800">
+              <div>• Sumbu-X : (x, y) → (x, -y) | y = -f(x)</div>
+              <div>• Sumbu-Y : (x, y) → (-x, y) | y = f(-x)</div>
+              <div>• Garis y=x: (x, y) → (y, x)</div>
+              <div>• Garis y=-x: (x, y) → (-y, -x)</div>
+            </div>
+          </div>
+
+          <!-- Rotasi -->
+          <div class="bg-slate-900/90 border border-emerald-500/35 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-dragon font-bold text-emerald-400 text-lg flex items-center gap-2">🌪️ 3. Rotasi (Naga Bayu)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono">R[O, θ]</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Memutar titik terhadap pusat $O(0,0)$. Sudut positif (+) berlawanan jarum jam, negatif (-) searah jarum jam.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3 font-mono text-xs text-emerald-200 space-y-1 border border-slate-800">
+              <div>• Rotasi +90° : (x, y) → (-y, x)</div>
+              <div>• Rotasi -90° : (x, y) → (y, -x)</div>
+              <div>• Rotasi 180° : (x, y) → (-x, -y)</div>
+            </div>
+          </div>
+
+          <!-- Dilatasi -->
+          <div class="bg-slate-900/90 border border-purple-500/35 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-dragon font-bold text-purple-400 text-lg flex items-center gap-2">💎 4. Dilatasi (Naga Mustika)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono">D[O, k]</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Memperbesar atau memperkecil jarak titik terhadap pusat $O(0,0)$ dengan faktor skala $k$.
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3 font-mono text-xs sm:text-sm text-purple-200 space-y-1 border border-slate-800">
+              <div>• Titik: A(x, y) → A'(k·x, k·y)</div>
+              <div>• Fungsi: y = f(x) → y' = k · f(x / k)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTEN TAB 2: PELUANG & KOMBINASI POKER NAGA -->
+      <div id="content-peluang" class="materi-content hidden scroll-parchment rounded-3xl p-6 space-y-6">
+        <div class="grid lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-3 space-y-4">
+            <h3 class="font-dragon text-xl font-bold text-amber-300">Konsep Peluang dalam Dek Kartu Teluk Naga</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Dalam permainan <strong>Poker Transformasi Teluk Naga</strong>, terdapat total <strong>32 Kartu Mantra</strong> yang terdiri dari <strong>4 Elemen Naga</strong> (Api/Translasi, Tirta/Refleksi, Bayu/Rotasi, Mustika/Dilatasi), masing-masing memiliki <strong>8 kartu bernilai 1 sampai 8</strong>.
+            </p>
+            <div class="bg-slate-950/90 border border-amber-500/30 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+              <div class="font-bold text-amber-400">📐 Rumus Dasar Peluang Penarikan Kartu:</div>
+              <p class="font-mono text-slate-200">P(A) = n(A) / n(S)</p>
+              <ul class="list-disc list-inside text-slate-300 space-y-1 pt-1">
+                <li>Banyak cara mengambil 5 kartu dari 32 kartu: <span class="text-amber-300 font-mono">C(32, 5) = 201.376</span> susunan.</li>
+                <li>Peluang terambil 1 kartu elemen tertentu pada tarikan pertama: <span class="text-emerald-400 font-mono">8 / 32 = 1/4 (25%)</span>.</li>
+                <li>Gunakan fitur <strong>Tukar Kartu (Discard)</strong> untuk membuang kartu yang tidak diperlukan dan meningkatkan peluang membentuk <em>Kombinasi Poker</em> sekaligus memenuhi <em>Target Transformasi</em>!</li>
+              </ul>
+            </div>
+
+            <!-- Kalkulator Peluang Mini Interaktif -->
+            <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">🎲 Simulasi Peluang Tarik Kartu dari Dek (32 Kartu)</div>
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="text-xs text-slate-300">Jumlah kartu target tersisa di dek:</label>
+                <input type="range" id="prob-slider" min="1" max="16" value="8" oninput="updateProbCalc()" class="accent-amber-500 cursor-pointer">
+                <span id="prob-target-val" class="font-mono text-amber-400 font-bold text-sm">8 kartu</span>
+              </div>
+              <p id="prob-result-text" class="text-xs text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800">
+                Peluang terambil minimal 1 kartu target saat menukar 1 kartu dari 27 sisa dek adalah <strong class="text-emerald-400">29.63%</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hierarki Kombinasi Poker Naga -->
+          <div class="lg:col-span-2 bg-slate-900/90 border border-amber-500/30 rounded-2xl p-5 space-y-3">
+            <h4 class="font-dragon font-bold text-amber-400 text-base border-b border-slate-800 pb-2">
+              🏆 Peringkat Kombinasi Poker Naga
+            </h4>
+            <p class="text-xs text-slate-400">Semakin tinggi kombinasi kartu yang dimainkan bersama kartu transformasi yang benar, semakin besar serangan (Damage) ke Penjaga Naga!</p>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between items-center p-2 rounded-lg bg-amber-500/15 border border-amber-500/30">
+                <span class="font-bold text-amber-300">🔥 Dragon Flush (5 Elemen Sama)</span>
+                <span class="font-mono font-bold text-amber-400">+120 DMG</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-slate-800/80">
+                <span class="font-bold text-purple-300">👑 Four of a Kind (4 Angka Sama)</span>
+                <span class="font-mono font-bold text-purple-300">+100 DMG</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-slate-800/80">
+                <span class="font-bold text-emerald-300">⚡ Straight (Angka Berurutan)</span>
+                <span class="font-mono font-bold text-emerald-300">+80 DMG</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-slate-800/80">
+                <span class="font-bold text-sky-300">🔱 Three of a Kind (3 Angka Sama)</span>
+                <span class="font-mono font-bold text-sky-300">+60 DMG</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-slate-800/80">
+                <span class="font-bold text-rose-300">⚔️ Two Pair (2 Pasang Angka)</span>
+                <span class="font-mono font-bold text-rose-300">+45 DMG</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-slate-800/80">
+                <span class="font-bold text-slate-200">✨ One Pair (1 Pasang Angka)</span>
+                <span class="font-mono font-bold text-slate-300">+30 DMG</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded-lg bg-slate-950/70">
+                <span class="text-slate-400">🐉 High Dragon Card (Kartu Tunggal)</span>
+                <span class="font-mono text-slate-400">+15 DMG</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTEN TAB 3: CONTOH SOAL & PEMBAHASAN -->
+      <div id="content-contoh" class="materi-content hidden scroll-parchment rounded-3xl p-6 space-y-5">
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Contoh Soal 1 -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <span class="px-2.5 py-1 rounded-md bg-red-500/20 text-red-300 text-xs font-bold">Contoh 1: Translasi & Refleksi Titik</span>
+            <p class="text-sm text-slate-200 font-medium">
+              Seekor Naga Api berada di koordinat $P(2, -3)$. Naga tersebut bergerak dengan translasi $T(3, 5)$, kemudian dicerminkan terhadap sumbu-$X$. Tentukan posisi akhir naga!
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-800">
+              <div class="text-amber-400 font-bold">Pembahasan:</div>
+              <div>1. Translasi $T(3, 5)$:</div>
+              <div class="font-mono text-emerald-300 pl-3">$P'(2 + 3, -3 + 5) = P'(5, 2)$</div>
+              <div>2. Refleksi terhadap sumbu-$X$ $(x, y) \rightarrow (x, -y)$:</div>
+              <div class="font-mono text-amber-300 pl-3">$P''(5, -2)$</div>
+              <div class="pt-1 text-slate-400">Jadi, koordinat akhir naga adalah <strong>(5, -2)</strong>.</div>
+            </div>
+          </div>
+
+          <!-- Contoh Soal 2 -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 text-xs font-bold">Contoh 2: Transformasi Fungsi Aljabar</span>
+            <p class="text-sm text-slate-200 font-medium">
+              Diketahui garis lintasan energi naga memiliki persamaan $f(x) = 2x - 1$. Jika lintasan tersebut digeser ke kanan 2 satuan dan ke atas 3 satuan oleh $T(2, 3)$, tentukan persamaan bayangannya!
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-800">
+              <div class="text-amber-400 font-bold">Pembahasan:</div>
+              <div>Rumus translasi fungsi $T(a, b)$: $y' = f(x - a) + b$</div>
+              <div class="font-mono text-sky-300 pl-3">$y' = 2(x - 2) - 1 + 3$</div>
+              <div class="font-mono text-sky-300 pl-3">$y' = 2x - 4 + 2$</div>
+              <div class="font-mono text-amber-300 pl-3">$y' = 2x - 2$</div>
+              <div class="pt-1 text-slate-400">Jadi, persamaan fungsi bayangannya adalah <strong>g(x) = 2x - 2</strong>.</div>
+            </div>
+          </div>
+
+          <!-- Contoh Soal 3 -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">Contoh 3: Rotasi & Dilatasi</span>
+            <p class="text-sm text-slate-200 font-medium">
+              Titik mustika $M(-1, 4)$ dirotasikan sebesar $+90^\circ$ terhadap pusat $O(0,0)$, lalu didilatasikan dengan faktor skala $k = 2$. Tentukan koordinat bayangan akhirnya!
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-800">
+              <div class="text-amber-400 font-bold">Pembahasan:</div>
+              <div>1. Rotasi $+90^\circ$: $(x, y) \rightarrow (-y, x)$</div>
+              <div class="font-mono text-emerald-300 pl-3">$M'(-4, -1)$</div>
+              <div>2. Dilatasi $[O, 2]$: $(x, y) \rightarrow (2x, 2y)$</div>
+              <div class="font-mono text-amber-300 pl-3">$M''(2 \cdot (-4), 2 \cdot (-1)) = M''(-8, -2)$</div>
+            </div>
+          </div>
+
+          <!-- Contoh Soal 4 -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">Contoh 4: Peluang Kartu di Arena</span>
+            <p class="text-sm text-slate-200 font-medium">
+              Di tanganmu terdapat 5 kartu dan tersisa 27 kartu di dek. Jika di dalam dek masih ada 6 kartu Naga Bayu (Rotasi) dan kamu menukar 1 kartu, berapa peluang mendapat kartu Rotasi?
+            </p>
+            <div class="bg-slate-950 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5 border border-slate-800">
+              <div class="text-amber-400 font-bold">Pembahasan:</div>
+              <div>Banyak titik sampel $n(S) = 27$ kartu tersisa.</div>
+              <div>Banyak kejadian kartu Rotasi $n(A) = 6$.</div>
+              <div class="font-mono text-amber-300 pl-3">$P(A) = \frac{6}{27} = \frac{2}{9} \approx 22,22\%$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah Halaman 3 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button onclick="navigateTo(2)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">
+          ← Tujuan Pembelajaran
+        </button>
+        <button onclick="navigateTo(4)" class="btn-dragon-gold px-7 py-3.5 rounded-xl text-sm sm:text-base font-extrabold flex items-center gap-2 shadow-xl">
+          <span>🔥 Masuk ke Arena Teluk Naga (Mulai Main)</span>
+          <span>⚔️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HALAMAN 4: PERMAINAN UTAMA (POKER TRANSFORMASI TELUK NAGA)
+    ========================================================== -->
+    <section id="page-4" class="page-section hidden flex-grow max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+      
+      <!-- Level Selector & Status Bar -->
+      <div class="bg-slate-900/90 border border-amber-500/30 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <!-- Pilihan Level -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-400 mr-1">LEVEL:</span>
+          <button onclick="selectLevel(0)" id="lvl-btn-0" class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">
+            Lv.1 Pantai Kabut
+          </button>
+          <button onclick="selectLevel(1)" id="lvl-btn-1" class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">
+            Lv.2 Pusaran Angin
+          </button>
+          <button onclick="selectLevel(2)" id="lvl-btn-2" class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">
+            Lv.3 Kuil Fungsi
+          </button>
+          <button onclick="selectLevel(3)" id="lvl-btn-3" class="lvl-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">
+            Lv.4 Raja Teluk Naga
+          </button>
+        </div>
+
+        <!-- Statistik Pemain -->
+        <div class="flex items-center gap-3 text-xs sm:text-sm">
+          <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold flex items-center gap-1.5">
+            <span>🪙 Emas Teluk:</span>
+            <span id="player-score" class="font-mono text-base">0</span>
+          </div>
+          <button onclick="toggleFormulaModal(true)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold transition flex items-center gap-1">
+            <span>📖 Rumus Cepat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ARENA PERTARUNGAN UTAMA: KIRI (BOSS & MISI SOAL) | KANAN (KOORDINAT & VISUALISASI) -->
+      <div class="grid lg:grid-cols-12 gap-4">
+        
+        <!-- KOLOM KIRI (7 cols): Boss Penjaga, Soal Transformasi & Jawaban -->
+        <div class="lg:col-span-7 flex flex-col justify-between scroll-parchment rounded-3xl p-4 sm:p-6 space-y-4">
+          
+          <!-- Header Boss & HP Bars -->
+          <div class="grid sm:grid-cols-2 gap-3 bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
+            <!-- HP Pemain -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-emerald-400">🛡️ Penjelajah Teluk (Kamu)</span>
+                <span id="player-hp-text" class="font-mono text-emerald-300">100 / 100 HP</span>
+              </div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                <div id="player-hp-bar" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-500" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- HP Boss Naga -->
+            <div id="boss-panel" class="space-y-1.5">
+              <div class="flex justify-between text-xs font-bold">
+                <span id="boss-name" class="text-rose-400">🐲 Penjaga Pantai Kabut</span>
+                <span id="boss-hp-text" class="font-mono text-rose-300">150 / 150 HP</span>
+              </div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-red-700 to-amber-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak Misi / Soal Transformasi -->
+          <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-3 relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="mission-badge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                Misi Transformasi #1
+              </span>
+              <span id="deck-info" class="text-xs text-slate-400 font-mono">
+                Sisa Dek: 27 kartu | Peluang Elemen: ~25%
+              </span>
+            </div>
+
+            <!-- Teks Soal -->
+            <div id="question-box" class="space-y-2">
+              <p id="question-text" class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">
+                Memuat tantangan naga...
+              </p>
+              <div id="question-hint" class="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
+                💡 Pilih kartu transformasi yang sesuai di tanganmu, lalu tentukan hasil koordinat/fungsi akhirnya!
+              </div>
+            </div>
+
+            <!-- Input / Pilihan Jawaban Hasil Transformasi -->
+            <div class="pt-2 space-y-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400">
+                Langkah 1: Pilih Jawaban Bayangan Akhir yang Benar:
+              </label>
+              <div id="answer-options" class="grid grid-cols-2 gap-2.5">
+                <!-- Diisi dinamis oleh JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Kombinasi Poker yang Dipilih Saat Ini -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">Kombinasi Poker Terpilih (<span id="selected-count">0</span>/5 Kartu):</div>
+              <div id="poker-hand-rank" class="font-dragon text-base sm:text-lg font-bold text-amber-400">
+                Belum ada kartu dipilih
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400">Potensi Serangan:</div>
+              <div id="potential-damage" class="font-mono text-lg font-extrabold text-emerald-400">0 DMG</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- KOLOM KANAN (5 cols): Visualisasi Bidang Kartesius Teluk Naga -->
+        <div class="lg:col-span-5 scroll-parchment rounded-3xl p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-dragon text-sm sm:text-base font-bold text-amber-300">Peta Koordinat Teluk Naga</h3>
+              <p class="text-[11px] text-slate-400">Visualisasi posisi awal (Emas) & bayangan (Zamrud)</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1 text-amber-400"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Awal</span>
+              <span class="flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Bayangan</span>
+            </div>
+          </div>
+
+          <!-- Canvas Kartesius -->
+          <div id="canvas-wrapper" class="relative w-full aspect-square max-h-[330px] mx-auto bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
+            <canvas id="cartesian-canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- Log Pertarungan Singkat -->
+          <div id="battle-log" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 h-20 overflow-y-auto space-y-1">
+            <div class="text-amber-400">🐉 Selamat datang di Arena Teluk Naga! Pilih kartu dan jawabanmu.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AREA TANGAN KARTU POKER NAGA (5 KARTU) & TOMBOL AKSI -->
+      <div class="scroll-parchment rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-dragon text-sm sm:text-base font-bold text-amber-300 flex items-center gap-2">
+              <span>🃏 Kartu Mantra Naga di Tanganmu</span>
+              <span class="text-xs font-sans font-normal text-slate-400">(Klik kartu untuk memilih / menukar)</span>
+            </h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 font-semibold border border-amber-500/25">
+              Kesempatan Tukar Kartu: <strong id="redraw-count">2</strong>x
+            </span>
+          </div>
+        </div>
+
+        <!-- Grid 5 Kartu Poker -->
+        <div id="hand-cards-container" class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 pt-2 pb-1">
+          <!-- 5 Kartu di-render via JavaScript -->
+        </div>
+
+        <!-- Bar Tombol Aksi Poker -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 pt-2 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-redraw" onclick="redrawSelectedCards()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed border border-sky-500/40 text-sky-300 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+              <span>🔄 Tukar Kartu Terpilih</span>
+            </button>
+            <button onclick="clearSelection()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition">
+              Batal Pilih
+            </button>
+          </div>
+
+          <button id="btn-play-hand" onclick="playTurn()" class="btn-dragon-gold px-6 sm:px-8 py-3.5 rounded-xl text-sm sm:text-base font-extrabold flex items-center gap-2">
+            <span>⚔️ Serang dengan Kartu & Jawaban!</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL RUMUS CEPAT -->
+  <div id="formula-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="scroll-parchment max-w-2xl w-full rounded-3xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-3">
+        <h3 class="font-dragon text-xl font-bold text-amber-400">📖 Kitab Rumus Cepat Teluk Naga</h3>
+        <button onclick="toggleFormulaModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-red-500/30 space-y-1">
+          <div class="font-bold text-red-400">🐉 Translasi T(a, b)</div>
+          <div class="font-mono text-slate-200">(x, y) → (x + a, y + b)</div>
+          <div class="font-mono text-slate-400">y = f(x) → y' = f(x - a) + b</div>
+        </div>
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-sky-500/30 space-y-1">
+          <div class="font-bold text-sky-400">🌊 Refleksi (Pencerminan)</div>
+          <div class="font-mono text-slate-200">Sb-X: (x, -y) | Sb-Y: (-x, y)</div>
+          <div class="font-mono text-slate-200">y=x: (y, x) | y=-x: (-y, -x)</div>
+        </div>
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-emerald-500/30 space-y-1">
+          <div class="font-bold text-emerald-400">🌪️ Rotasi Pusat O(0,0)</div>
+          <div class="font-mono text-slate-200">+90°: (-y, x) | -90°: (y, -x)</div>
+          <div class="font-mono text-slate-200">180°: (-x, -y)</div>
+        </div>
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-purple-500/30 space-y-1">
+          <div class="font-bold text-purple-400">💎 Dilatasi Pusat O(0,0), skala k</div>
+          <div class="font-mono text-slate-200">(x, y) → (k·x, k·y)</div>
+          <div class="font-mono text-slate-400">y = f(x) → y' = k·f(x/k)</div>
+        </div>
+      </div>
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200">
+        <strong>Tips Poker Naga:</strong> Sertakan minimal <strong>1 kartu dengan elemen yang sama dengan soal</strong> (misal soal Translasi → pilih kartu Naga Api/Translasi) agar seranganmu sah dan mendapat bonus kritis +25 DMG!
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL HASIL LEVEL (MENANG / KALAH) -->
+  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="scroll-parchment max-w-md w-full rounded-3xl p-7 text-center space-y-5">
+      <div id="result-icon" class="text-6xl mx-auto">🏆</div>
+      <h3 id="result-title" class="font-dragon text-2xl sm:text-3xl font-black text-amber-400">Penjaga Teluk Ditaklukkan!</h3>
+      <p id="result-desc" class="text-sm text-slate-300 leading-relaxed">
+        Luar biasa! Kamu berhasil menguasai transformasi geometri dan memenangkan duel kartu naga.
+      </p>
+      <div class="bg-slate-950/90 border border-amber-500/30 rounded-2xl p-4 flex justify-around">
+        <div>
+          <div class="text-xs text-slate-400">Total Emas</div>
+          <div id="result-score" class="font-mono text-xl font-bold text-amber-400">0</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-400">Status Level</div>
+          <div id="result-status" class="font-bold text-emerald-400">Selesai</div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+        <button onclick="retryCurrentLevel()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold transition">
+          Ulangi Level
+        </button>
+        <button id="btn-next-level" onclick="nextLevel()" class="btn-dragon-gold px-6 py-3 rounded-xl text-sm font-extrabold">
+          Level Berikutnya →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-3 text-[11px] text-slate-500 border-t border-slate-900/80">
+    Transformasi Geometri &bull; Legenda Teluk Naga &bull; Media Pembelajaran Interaktif
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: LOGIKA GAME, MATEMATIKA, AUDIO & VISUALISASI
+  ========================================================== -->
+  <script>
+    /* ============================================================
+       1. SISTEM AUDIO SINTETIS (WEB AUDIO API - TANPA FILE EKSTERNAL)
+    ============================================================ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, vol = 0.12) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Abaikan jika browser memblokir autoplay audio
+      }
+    }
+
+    function sfxCardSelect() { playTone(520, 'triangle', 0.08, 0.1); }
+    function sfxShuffle() {
+      playTone(300, 'sine', 0.08, 0.1);
+      setTimeout(() => playTone(420, 'sine', 0.08, 0.1), 70);
+      setTimeout(() => playTone(580, 'sine', 0.12, 0.1), 140);
+    }
+    function sfxAttackSuccess() {
+      playTone(440, 'triangle', 0.12, 0.15);
+      setTimeout(() => playTone(660, 'triangle', 0.15, 0.15), 90);
+      setTimeout(() => playTone(880, 'sawtooth', 0.25, 0.12), 180);
+    }
+    function sfxDamage() {
+      playTone(160, 'sawtooth', 0.28, 0.16);
+      setTimeout(() => playTone(110, 'square', 0.3, 0.14), 120);
+    }
+
+    /* ============================================================
+       2. NAVIGASI HALAMAN & TAB MATERI
+    ============================================================ */
+    let currentPage = 1;
+
+    function navigateTo(pageNum) {
+      currentPage = pageNum;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`page-${pageNum}`).classList.remove('hidden');
+
+      const topNav = document.getElementById('top-nav');
+      if (pageNum === 1) {
+        topNav.classList.add('hidden');
+      } else {
+        topNav.classList.remove('hidden');
+      }
+
+      // Highlight active pill
+      document.querySelectorAll('.nav-pill').forEach((btn, idx) => {
+        if (idx + 1 === pageNum) {
+          btn.classList.add('bg-amber-500', 'text-slate-950');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (pageNum === 4) {
+        if (!gameState.initialized) {
+          initGame();
+        } else {
+          setTimeout(drawCartesianBoard, 50);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startAdventure() {
+      sfxShuffle();
+      navigateTo(2);
+    }
+
+    function switchMateriTab(tabName) {
+      sfxCardSelect();
+      document.querySelectorAll('.materi-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`content-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.materi-tab').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-lg');
+        btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+      activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-lg');
+    }
+
+    function updateProbCalc() {
+      const targetCount = parseInt(document.getElementById('prob-slider').value, 10);
+      document.getElementById('prob-target-val').textContent = `${targetCount} kartu`;
+      const remainingDeck = 27;
+      const prob = ((targetCount / remainingDeck) * 100).toFixed(2);
+      document.getElementById('prob-result-text').innerHTML =
+        `Peluang terambil kartu target saat menukar 1 kartu dari ${remainingDeck} sisa dek adalah <strong class="text-emerald-400">${prob}%</strong> (${targetCount}/${remainingDeck}).`;
+    }
+
+    function toggleFormulaModal(show) {
+      sfxCardSelect();
+      const modal = document.getElementById('formula-modal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    /* ============================================================
+       3. DATA ELEMEN NAGA, DEK KARTU & BANK SOAL PER LEVEL
+    ============================================================ */
+    const ELEMENTS = {
+      TRANSLASI: {
+        id: 'TRANSLASI',
+        name: 'Naga Api',
+        typeLabel: 'Translasi',
+        icon: '🐉',
+        colorClass: 'border-red-500/60 bg-gradient-to-b from-red-950/90 to-slate-950',
+        badgeClass: 'bg-red-500/20 text-red-300',
+        textClass: 'text-red-400',
+        formulas: ['T(2, 3)', 'T(-3, 4)', 'T(4, -2)', 'T(-1, -5)', 'T(5, 1)', 'T(-2, 2)', 'T(3, -3)', 'T(1, 4)']
+      },
+      REFLEKSI: {
+        id: 'REFLEKSI',
+        name: 'Naga Tirta',
+        typeLabel: 'Refleksi',
+        icon: '🌊',
+        colorClass: 'border-sky-500/60 bg-gradient-to-b from-sky-950/90 to-slate-950',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        textClass: 'text-sky-400',
+        formulas: ['Sb-X', 'Sb-Y', 'y = x', 'y = -x', 'Titik O(0,0)', 'Garis x=2', 'Garis y=1', 'Sb-X & Y']
+      },
+      ROTASI: {
+        id: 'ROTASI',
+        name: 'Naga Bayu',
+        typeLabel: 'Rotasi',
+        icon: '🌪️',
+        colorClass: 'border-emerald-500/60 bg-gradient-to-b from-emerald-950/90 to-slate-950',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300',
+        textClass: 'text-emerald-400',
+        formulas: ['R[O, +90°]', 'R[O, -90°]', 'R[O, 180°]', 'R[O, +270°]', 'R[O, -180°]', 'R[O, 360°]', 'R[O, +90°]', 'R[O, -90°]']
+      },
+      DILATASI: {
+        id: 'DILATASI',
+        name: 'Naga Mustika',
+        typeLabel: 'Dilatasi',
+        icon: '💎',
+        colorClass: 'border-purple-500/60 bg-gradient-to-b from-purple-950/90 to-slate-950',
+        badgeClass: 'bg-purple-500/20 text-purple-300',
+        textClass: 'text-purple-400',
+        formulas: ['D[O, 2]', 'D[O, 3]', 'D[O, -1]', 'D[O, -2]', 'D[O, 1/2]', 'D[O, 4]', 'D[O, -3]', 'D[O, 2]']
+      }
+    };
+
+    const LEVELS = [
+      {
+        id: 0,
+        title: 'Lv.1 Pantai Kabut',
+        bossName: '🐲 Penjaga Pantai Kabut',
+        bossMaxHp: 140,
+        questions: [
+          {
+            requiredElement: 'TRANSLASI',
+            text: 'Naga Api bertengger di titik A(2, -3). Ia meluncur dengan Translasi T(3, 5). Di manakah koordinat bayangan A\'?',
+            hint: 'Gunakan rumus Translasi: (x + a, y + b). Pilih juga kartu Naga Api (Translasi) jika ada!',
+            startPoint: { x: 2, y: -3 },
+            endPoint: { x: 5, y: 2 },
+            options: ['(5, 2)', '(-1, -8)', '(6, -15)', '(5, -8)'],
+            correctIndex: 0
+          },
+          {
+            requiredElement: 'REFLEKSI',
+            text: 'Naga Tirta menatap bayangannya di air pada titik B(-4, 3). Jika dicerminkan terhadap Sumbu-X, tentukan koordinat bayangan B\'!',
+            hint: 'Refleksi terhadap Sumbu-X mengubah tanda y menjadi -y: (x, -y).',
+            startPoint: { x: -4, y: 3 },
+            endPoint: { x: -4, y: -3 },
+            options: ['(4, 3)', '(-4, -3)', '(3, -4)', '(4, -3)'],
+            correctIndex: 1
+          },
+          {
+            requiredElement: 'TRANSLASI',
+            text: 'Sebuah mercusuar naga di P(-2, 4) digeser oleh Translasi T(-3, -2). Tentukan posisi bayangan P\'!',
+            hint: 'Hitung (-2 + (-3), 4 + (-2)).',
+            startPoint: { x: -2, y: 4 },
+            endPoint: { x: -5, y: 2 },
+            options: ['(1, 6)', '(-5, 6)', '(-5, 2)', '(5, -2)'],
+            correctIndex: 2
+          },
+          {
+            requiredElement: 'REFLEKSI',
+            text: 'Titik C(3, -5) dicerminkan terhadap Sumbu-Y. Di manakah posisi bayangan C\'?',
+            hint: 'Refleksi terhadap Sumbu-Y mengubah x menjadi -x: (-x, y).',
+            startPoint: { x: 3, y: -5 },
+            endPoint: { x: -3, y: -5 },
+            options: ['(-3, -5)', '(3, 5)', '(-5, 3)', '(-3, 5)'],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: 'Lv.2 Pusaran Angin',
+        bossName: '🌪️ Naga Bayu Penguasa Badai',
+        bossMaxHp: 180,
+        questions: [
+          {
+            requiredElement: 'ROTASI',
+            text: 'Pusaran angin memutar titik K(4, -2) sebesar +90° (berlawanan jarum jam) terhadap pusat O(0,0). Tentukan koordinat K\'!',
+            hint: 'Rotasi +90° terhadap O(0,0): (x, y) → (-y, x).',
+            startPoint: { x: 4, y: -2 },
+            endPoint: { x: 2, y: 4 },
+            options: ['(-2, -4)', '(2, 4)', '(-4, 2)', '(2, -4)'],
+            correctIndex: 1
+          },
+          {
+            requiredElement: 'DILATASI',
+            text: 'Kristal energi di titik M(-2, 3) diperbesar dengan Dilatasi pusat O(0,0) dan faktor skala k = 2. Tentukan bayangan M\'!',
+            hint: 'Dilatasi [O, k]: (x, y) → (k·x, k·y).',
+            startPoint: { x: -2, y: 3 },
+            endPoint: { x: -4, y: 6 },
+            options: ['(-4, 6)', '(0, 5)', '(4, -6)', '(-1, 1.5)'],
+            correctIndex: 0
+          },
+          {
+            requiredElement: 'ROTASI',
+            text: 'Titik L(-3, 5) diputar sebesar 180° terhadap pusat O(0,0). Tentukan koordinat bayangan L\'!',
+            hint: 'Rotasi 180° mengubah (x, y) menjadi (-x, -y).',
+            startPoint: { x: -3, y: 5 },
+            endPoint: { x: 3, y: -5 },
+            options: ['(5, -3)', '(-5, -3)', '(3, -5)', '(3, 5)'],
+            correctIndex: 2
+          },
+          {
+            requiredElement: 'DILATASI',
+            text: 'Mustika Teluk di Q(6, -4) didilatasikan terhadap pusat O(0,0) dengan skala k = -1/2. Tentukan koordinat Q\'!',
+            hint: 'Kalikan masing-masing koordinat dengan -1/2.',
+            startPoint: { x: 6, y: -4 },
+            endPoint: { x: -3, y: 2 },
+            options: ['(3, -2)', '(-3, -2)', '(-3, 2)', '(-12, 8)'],
+            correctIndex: 2
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Lv.3 Kuil Fungsi',
+        bossName: '💎 Penjaga Kuil Kristal Fungsi',
+        bossMaxHp: 220,
+        questions: [
+          {
+            requiredElement: 'TRANSLASI',
+            text: 'Lintasan fungsi linear f(x) = 3x - 2 digeser oleh Translasi T(1, 4). Tentukan persamaan fungsi bayangannya g(x)!',
+            hint: 'Gunakan y\' = f(x - 1) + 4 = 3(x - 1) - 2 + 4.',
+            startPoint: { x: 1, y: 1 },
+            endPoint: { x: 2, y: 5 },
+            options: ['g(x) = 3x + 5', 'g(x) = 3x - 1', 'g(x) = 3x + 1', 'g(x) = 3x - 5'],
+            correctIndex: 1
+          },
+          {
+            requiredElement: 'REFLEKSI',
+            text: 'Kurva parabola f(x) = x² - 4 dicerminkan terhadap Sumbu-X. Persamaan bayangan kurva tersebut adalah...',
+            hint: 'Pencerminan terhadap Sumbu-X mengubah y = f(x) menjadi y\' = -f(x).',
+            startPoint: { x: 2, y: 0 },
+            endPoint: { x: 2, y: 0 },
+            options: ['g(x) = -x² + 4', 'g(x) = -x² - 4', 'g(x) = x² + 4', 'g(x) = (x - 4)²'],
+            correctIndex: 0
+          },
+          {
+            requiredElement: 'DILATASI',
+            text: 'Garis energi f(x) = 2x + 3 didilatasikan terhadap pusat O(0,0) dengan faktor skala k = 3. Persamaan bayangannya adalah...',
+            hint: 'Untuk garis ax + by = c, dilatasi [O, k] menghasilkan ax + by = k·c. Jadi y = 2x + 9.',
+            startPoint: { x: 0, y: 3 },
+            endPoint: { x: 0, y: 9 },
+            options: ['g(x) = 6x + 3', 'g(x) = 2x + 9', 'g(x) = 6x + 9', 'g(x) = 2x + 6'],
+            correctIndex: 1
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Lv.4 Raja Teluk Naga',
+        bossName: '👑 Raja Naga Teluk Abadi (BOSS)',
+        bossMaxHp: 280,
+        questions: [
+          {
+            requiredElement: 'ROTASI',
+            text: 'KOMPOSISI: Titik R(2, 4) dirotasikan +90° terhadap O(0,0), lalu ditranslasikan oleh T(5, -1). Tentukan posisi akhir R\'\'!',
+            hint: '1) R(2,4) rotasi +90° → (-4, 2). 2) Translasi T(5,-1) → (-4+5, 2-1).',
+            startPoint: { x: 2, y: 4 },
+            endPoint: { x: 1, y: 1 },
+            options: ['(1, 1)', '(-9, 3)', '(9, 1)', '(1, -3)'],
+            correctIndex: 0
+          },
+          {
+            requiredElement: 'REFLEKSI',
+            text: 'KOMPOSISI: Titik S(-3, 2) dicerminkan terhadap garis y = x, kemudian didilatasikan dengan faktor skala k = 2. Koordinat S\'\' adalah...',
+            hint: '1) Cermin y = x: (-3, 2) → (2, -3). 2) Dilatasi k=2: (4, -6).',
+            startPoint: { x: -3, y: 2 },
+            endPoint: { x: 4, y: -6 },
+            options: ['(-6, 4)', '(4, -6)', '(6, -4)', '(-4, 6)'],
+            correctIndex: 1
+          },
+          {
+            requiredElement: 'TRANSLASI',
+            text: 'KOMPOSISI FUNGSI: Fungsi f(x) = x² + 1 digeser ke kiri 2 satuan (a = -2) lalu dicerminkan terhadap Sumbu-X. Persamaan bayangannya adalah...',
+            hint: '1) Geser kiri 2: (x + 2)² + 1. 2) Cermin Sumbu-X: -[(x + 2)² + 1].',
+            startPoint: { x: 0, y: 1 },
+            endPoint: { x: -2, y: -1 },
+            options: ['g(x) = -(x + 2)² - 1', 'g(x) = (x - 2)² - 1', 'g(x) = -(x - 2)² + 1', 'g(x) = -(x + 2)² + 1'],
+            correctIndex: 0
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       4. STATE PERMAINAN POKER TRANSFORMASI
+    ============================================================ */
+    const gameState = {
+      initialized: false,
+      levelIndex: 0,
+      playerHp: 100,
+      playerMaxHp: 100,
+      bossHp: 140,
+      bossMaxHp: 140,
+      score: 0,
+      deck: [],
+      hand: [],
+      selectedCardIndices: [],
+      selectedAnswerIndex: null,
+      redrawsLeft: 2,
+      questionIndex: 0,
+      missionCount: 1
+    };
+
+    function buildDeck() {
+      const deck = [];
+      const elementKeys = Object.keys(ELEMENTS);
+      elementKeys.forEach(elKey => {
+        const el = ELEMENTS[elKey];
+        for (let rank = 1; rank <= 8; rank++) {
+          deck.push({
+            uid: `${elKey}-${rank}-${Math.random().toString(36).slice(2, 6)}`,
+            element: elKey,
+            rank: rank,
+            formula: el.formulas[rank - 1]
+          });
+        }
+      });
+      // Fisher-Yates Shuffle
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function initGame() {
+      gameState.initialized = true;
+      selectLevel(0);
+    }
+
+    function selectLevel(lvlIdx) {
+      gameState.levelIndex = lvlIdx;
+      const lvl = LEVELS[lvlIdx];
+      gameState.playerHp = 100;
+      gameState.bossHp = lvl.bossMaxHp;
+      gameState.bossMaxHp = lvl.bossMaxHp;
+      gameState.questionIndex = 0;
+      gameState.missionCount = 1;
+      gameState.redrawsLeft = 2;
+      gameState.selectedCardIndices = [];
+      gameState.selectedAnswerIndex = null;
+
+      // Update tombol level UI
+      document.querySelectorAll('.lvl-btn').forEach((btn, idx) => {
+        if (idx === lvlIdx) {
+          btn.classList.add('bg-amber-500', 'text-slate-950');
+          btn.classList.remove('bg-slate-800', 'text-slate-300');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950');
+          btn.classList.add('bg-slate-800', 'text-slate-300');
+        }
+      });
+
+      gameState.deck = buildDeck();
+      gameState.hand = gameState.deck.splice(0, 5);
+
+      document.getElementById('result-modal').classList.add('hidden');
+      addBattleLog(`⚔️ Memasuki ${lvl.title}! Berhadapan dengan ${lvl.bossName}.`, 'text-amber-300');
+      updateAllUI();
+    }
+
+    function retryCurrentLevel() {
+      selectLevel(gameState.levelIndex);
+    }
+
+    function nextLevel() {
+      const nextIdx = (gameState.levelIndex + 1) % LEVELS.length;
+      selectLevel(nextIdx);
+    }
+
+    /* ============================================================
+       5. EVALUASI KOMBINASI POKER NAGA
+    ============================================================ */
+    function evaluatePokerHand(cards) {
+      if (!cards || cards.length === 0) {
+        return { name: 'Belum ada kartu dipilih', bonusDamage: 0 };
+      }
+
+      const ranks = cards.map(c => c.rank).sort((a, b) => a - b);
+      const elements = cards.map(c => c.element);
+
+      // Hitung frekuensi nilai (rank)
+      const rankCounts = {};
+      ranks.forEach(r => { rankCounts[r] = (rankCounts[r] || 0) + 1; });
+      const counts = Object.values(rankCounts).sort((a, b) => b - a);
+
+      // Cek Flush (5 kartu elemen sama)
+      const isFlush = cards.length === 5 && elements.every(e => e === elements[0]);
+
+      // Cek Straight (5 kartu berurutan)
+      let isStraight = false;
+      if (cards.length === 5) {
+        isStraight = true;
+        for (let i = 1; i < ranks.length; i++) {
+          if (ranks[i] !== ranks[i - 1] + 1) {
+            isStraight = false;
+            break;
+          }
+        }
+      }
+
+      const highestRank = Math.max(...ranks);
+
+      if (isFlush && isStraight) {
+        return { name: '🌟 DRAGON ROYAL STRAIGHT FLUSH!', bonusDamage: 160 };
+      }
+      if (isFlush) {
+        return { name: '🔥 Dragon Flush (5 Elemen Sama)', bonusDamage: 120 };
+      }
+      if (counts[0] === 4) {
+        return { name: '👑 Four of a Kind (4 Angka Sama)', bonusDamage: 100 };
+      }
+      if (counts[0] === 3 && counts[1] === 2) {
+        return { name: '🏰 Full House Naga (3 + 2)', bonusDamage: 90 };
+      }
+      if (isStraight) {
+        return { name: '⚡ Dragon Straight (5 Berurutan)', bonusDamage: 80 };
+      }
+      if (counts[0] === 3) {
+        return { name: '🔱 Three of a Kind (3 Angka Sama)', bonusDamage: 60 };
+      }
+      if (counts[0] === 2 && counts[1] === 2) {
+        return { name: '⚔️ Two Pair (2 Pasang Kartu)', bonusDamage: 45 };
+      }
+      if (counts[0] === 2) {
+        return { name: '✨ One Pair (1 Pasang Kartu)', bonusDamage: 30 };
+      }
+      return { name: `🐉 High Dragon Card (Nilai ${highestRank})`, bonusDamage: 15 + highestRank * 2 };
+    }
+
+    /* ============================================================
+       6. INTERAKSI KARTU, JAWABAN & SERANGAN
+    ============================================================ */
+    function toggleCardSelect(index) {
+      sfxCardSelect();
+      const pos = gameState.selectedCardIndices.indexOf(index);
+      if (pos > -1) {
+        gameState.selectedCardIndices.splice(pos, 1);
+      } else {
+        gameState.selectedCardIndices.push(index);
+      }
+      renderHandCards();
+      updatePokerSummary();
+    }
+
+    function clearSelection() {
+      gameState.selectedCardIndices = [];
+      renderHandCards();
+      updatePokerSummary();
+    }
+
+    function selectAnswer(idx) {
+      sfxCardSelect();
+      gameState.selectedAnswerIndex = idx;
+      renderAnswerOptions();
+    }
+
+    function redrawSelectedCards() {
+      if (gameState.redrawsLeft <= 0) return;
+      if (gameState.selectedCardIndices.length === 0) {
+        addBattleLog('⚠️ Pilih minimal 1 kartu di tangan yang ingin ditukar!', 'text-amber-400');
+        return;
+      }
+
+      sfxShuffle();
+      gameState.redrawsLeft--;
+
+      // Jika dek menipis, buat dek baru
+      if (gameState.deck.length < gameState.selectedCardIndices.length) {
+        gameState.deck = buildDeck();
+      }
+
+      gameState.selectedCardIndices.forEach(idx => {
+        gameState.hand[idx] = gameState.deck.shift();
+      });
+
+      const swappedCount = gameState.selectedCardIndices.length;
+      gameState.selectedCardIndices = [];
+      addBattleLog(`🔄 Menukar ${swappedCount} kartu dari Dek Teluk Naga (Sisa tukar: ${gameState.redrawsLeft}x).`, 'text-sky-300');
+      updateAllUI();
+    }
+
+    function playTurn() {
+      const currentLevel = LEVELS[gameState.levelIndex];
+      const currentQ = currentLevel.questions[gameState.questionIndex];
+
+      // Validasi pilihan jawaban & kartu
+      if (gameState.selectedAnswerIndex === null) {
+        addBattleLog('❗ Pilih dulu jawaban bayangan koordinat/fungsi (Langkah 1)!', 'text-amber-400');
+        return;
+      }
+      if (gameState.selectedCardIndices.length === 0) {
+        addBattleLog('❗ Pilih minimal 1 Kartu Mantra Naga di tanganmu untuk menyerang!', 'text-amber-400');
+        return;
+      }
+
+      const selectedCards = gameState.selectedCardIndices.map(i => gameState.hand[i]);
+      const isAnswerCorrect = gameState.selectedAnswerIndex === currentQ.correctIndex;
+      const hasMatchingElement = selectedCards.some(c => c.element === currentQ.requiredElement);
+      const pokerEval = evaluatePokerHand(selectedCards);
+
+      if (isAnswerCorrect) {
+        sfxAttackSuccess();
+        let totalDamage = pokerEval.bonusDamage;
+        let elementNote = '';
+
+        if (hasMatchingElement) {
+          totalDamage += 25;
+          elementNote = ` +25 Kritis Elemen ${ELEMENTS[currentQ.requiredElement].typeLabel}!`;
+        }
+
+        gameState.bossHp = Math.max(0, gameState.bossHp - totalDamage);
+        gameState.score += totalDamage * 10;
+
+        // Efek getar pada panel boss
+        const bossPanel = document.getElementById('boss-panel');
+        bossPanel.classList.remove('animate-shake');
+        void bossPanel.offsetWidth;
+        bossPanel.classList.add('animate-shake');
+
+        addBattleLog(
+          `💥 TEPAT! [${pokerEval.name}] memberikan ${totalDamage} DMG ke Boss!${elementNote}`,
+          'text-emerald-400 font-semibold'
+        );
+
+        // Gambar titik bayangan di Canvas
+        drawCartesianBoard(true);
+
+        // Cek apakah Boss kalah
+        if (gameState.bossHp <= 0) {
+          setTimeout(() => showLevelResult(true), 650);
+          updateAllUI(true);
+          return;
+        }
+
+        // Ganti kartu yang dipakai dengan kartu baru dari dek
+        refillUsedCards();
+
+        // Lanjut ke soal berikutnya setelah jeda singkat
+        setTimeout(() => {
+          gameState.questionIndex = (gameState.questionIndex + 1) % currentLevel.questions.length;
+          gameState.missionCount++;
+          gameState.selectedAnswerIndex = null;
+          gameState.redrawsLeft = 2;
+          updateAllUI();
+        }, 900);
+
+      } else {
+        // Jawaban salah -> Boss menyerang balik!
+        sfxDamage();
+        const bossDamage = 25 + gameState.levelIndex * 5;
+        gameState.playerHp = Math.max(0, gameState.playerHp - bossDamage);
+
+        addBattleLog(
+          `🔥 MELESET! Jawaban transformasi kurang tepat. ${currentLevel.bossName} menyerang balik (-${bossDamage} HP)!`,
+          'text-rose-400 font-semibold'
+        );
+
+        if (gameState.playerHp <= 0) {
+          setTimeout(() => showLevelResult(false), 550);
+        }
+        updateAllUI();
+      }
+    }
+
+    function refillUsedCards() {
+      if (gameState.deck.length < gameState.selectedCardIndices.length) {
+        gameState.deck = buildDeck();
+      }
+      gameState.selectedCardIndices.forEach(idx => {
+        gameState.hand[idx] = gameState.deck.shift();
+      });
+      gameState.selectedCardIndices = [];
+    }
+
+    function showLevelResult(isVictory) {
+      const modal = document.getElementById('result-modal');
+      const lvl = LEVELS[gameState.levelIndex];
+      modal.classList.remove('hidden');
+
+      if (isVictory) {
+        document.getElementById('result-icon').textContent = '🏆';
+        document.getElementById('result-title').textContent = `${lvl.title} Ditaklukkan!`;
+        document.getElementById('result-desc').textContent =
+          `Hebat! Kamu berhasil mengalahkan ${lvl.bossName} menggunakan penguasaan Transformasi Geometri dan strategi Poker Teluk Naga.`;
+        document.getElementById('result-status').textContent = 'MENANG';
+        document.getElementById('result-status').className = 'font-bold text-emerald-400';
+        document.getElementById('btn-next-level').classList.remove('hidden');
+        document.getElementById('btn-next-level').textContent =
+          gameState.levelIndex === LEVELS.length - 1 ? 'Main Ulang dari Lv.1 ↻' : 'Level Berikutnya →';
+      } else {
+        document.getElementById('result-icon').textContent = '💀';
+        document.getElementById('result-title').textContent = 'Energi Naga Habis!';
+        document.getElementById('result-desc').textContent =
+          `${lvl.bossName} terlalu tangguh kali ini. Periksa kembali rumus Translasi, Refleksi, Rotasi, dan Dilatasi lalu coba lagi!`;
+        document.getElementById('result-status').textContent = 'KALAH';
+        document.getElementById('result-status').className = 'font-bold text-rose-400';
+        document.getElementById('btn-next-level').classList.add('hidden');
+      }
+      document.getElementById('result-score').textContent = gameState.score;
+    }
+
+    /* ============================================================
+       7. RENDER UI & VISUALISASI BIDANG KARTESIUS
+    ============================================================ */
+    function updateAllUI(showEndPoint = false) {
+      const lvl = LEVELS[gameState.levelIndex];
+      const q = lvl.questions[gameState.questionIndex];
+
+      // HP & Score
+      document.getElementById('player-score').textContent = gameState.score;
+      document.getElementById('player-hp-text').textContent = `${gameState.playerHp} / ${gameState.playerMaxHp} HP`;
+      document.getElementById('player-hp-bar').style.width = `${(gameState.playerHp / gameState.playerMaxHp) * 100}%`;
+
+      document.getElementById('boss-name').textContent = lvl.bossName;
+      document.getElementById('boss-hp-text').textContent = `${gameState.bossHp} / ${gameState.bossMaxHp} HP`;
+      document.getElementById('boss-hp-bar').style.width = `${(gameState.bossHp / gameState.bossMaxHp) * 100}%`;
+
+      // Info Misi & Peluang Dek
+      const reqEl = ELEMENTS[q.requiredElement];
+      const matchingInDeck = gameState.deck.filter(c => c.element === q.requiredElement).length;
+      const probPercent = gameState.deck.length > 0 ? Math.round((matchingInDeck / gameState.deck.length) * 100) : 0;
+
+      document.getElementById('mission-badge').textContent = `Misi #${gameState.missionCount} • Elemen: ${reqEl.icon} ${reqEl.typeLabel}`;
+      document.getElementById('deck-info').textContent =
+        `Sisa Dek: ${gameState.deck.length} | Peluang Tarik ${reqEl.typeLabel}: ${probPercent}%`;
+
+      document.getElementById('question-text').textContent = q.text;
+      document.getElementById('question-hint').textContent = `💡 Petunjuk: ${q.hint}`;
+
+      // Redraw counter
+      document.getElementById('redraw-count').textContent = gameState.redrawsLeft;
+      document.getElementById('btn-redraw').disabled = gameState.redrawsLeft <= 0;
+
+      renderAnswerOptions();
+      renderHandCards();
+      updatePokerSummary();
+      drawCartesianBoard(showEndPoint);
+    }
+
+    function renderAnswerOptions() {
+      const lvl = LEVELS[gameState.levelIndex];
+      const q = lvl.questions[gameState.questionIndex];
+      const container = document.getElementById('answer-options');
+      container.innerHTML = '';
+
+      const labels = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const isSelected = gameState.selectedAnswerIndex === idx;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectAnswer(idx);
+        btn.className = isSelected
+          ? 'p-3 rounded-xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200 font-mono text-xs sm:text-sm font-bold text-left flex items-center gap-2.5 shadow-lg transition'
+          : 'p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs sm:text-sm text-left flex items-center gap-2.5 transition';
+
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg ${isSelected ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-amber-400'} font-sans font-extrabold text-xs flex items-center justify-center shrink-0">
+            ${labels[idx]}
+          </span>
+          <span>${opt}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderHandCards() {
+      const container = document.getElementById('hand-cards-container');
+      container.innerHTML = '';
+
+      const currentQ = LEVELS[gameState.levelIndex].questions[gameState.questionIndex];
+
+      gameState.hand.forEach((card, idx) => {
+        const el = ELEMENTS[card.element];
+        const isSelected = gameState.selectedCardIndices.includes(idx);
+        const isRecommended = card.element === currentQ.requiredElement;
+
+        const cardDiv = document.createElement('div');
+        cardDiv.onclick = () => toggleCardSelect(idx);
+        cardDiv.className = `dragon-card animate-deal cursor-pointer rounded-2xl border-2 p-3 flex flex-col justify-between min-h-[168px] sm:min-h-[188px] relative ${el.colorClass} ${isSelected ? 'selected' : ''}`;
+
+        cardDiv.innerHTML = `
+          <!-- Header Nilai Poker & Simbol Elemen -->
+          <div class="flex items-center justify-between">
+            <span class="w-7 h-7 rounded-lg bg-slate-950/80 border border-amber-500/40 font-dragon font-black text-amber-300 text-sm flex items-center justify-center">
+              ${card.rank}
+            </span>
+            <span class="text-xl">${el.icon}</span>
+          </div>
+
+          <!-- Tengah: Nama Naga & Mantra Transformasi -->
+          <div class="text-center my-2 space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider ${el.textClass}">${el.typeLabel}</div>
+            <div class="px-2 py-1.5 rounded-lg bg-slate-950/85 border border-slate-700/80 font-mono text-xs sm:text-sm font-bold text-amber-200">
+              ${card.formula}
+            </div>
+          </div>
+
+          <!-- Footer Kartu -->
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="text-slate-400 font-semibold">${el.name}</span>
+            ${isRecommended ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 font-bold">Cocok!</span>' : ''}
+          </div>
+        `;
+
+        container.appendChild(cardDiv);
+      });
+    }
+
+    function updatePokerSummary() {
+      const selectedCards = gameState.selectedCardIndices.map(i => gameState.hand[i]);
+      const pokerEval = evaluatePokerHand(selectedCards);
+      const currentQ = LEVELS[gameState.levelIndex].questions[gameState.questionIndex];
+      const hasMatchingElement = selectedCards.some(c => c.element === currentQ.requiredElement);
+
+      document.getElementById('selected-count').textContent = selectedCards.length;
+      document.getElementById('poker-hand-rank').textContent = pokerEval.name;
+
+      let dmg = pokerEval.bonusDamage;
+      if (selectedCards.length > 0 && hasMatchingElement) {
+        dmg += 25;
+      }
+      document.getElementById('potential-damage').textContent = `${dmg} DMG`;
+    }
+
+    function addBattleLog(message, colorClass = 'text-slate-300') {
+      const logBox = document.getElementById('battle-log');
+      const entry = document.createElement('div');
+      entry.className = colorClass;
+      entry.textContent = message;
+      logBox.prepend(entry);
+    }
+
+    /* ============================================================
+       8. VISUALISASI BIDANG KARTESIUS RESPONSIF (HTML5 CANVAS)
+    ============================================================ */
+    function drawCartesianBoard(showShadowPoint = false) {
+      const canvas = document.getElementById('cartesian-canvas');
+      const wrapper = document.getElementById('canvas-wrapper');
+      if (!canvas || !wrapper) return;
+
+      const rect = wrapper.getBoundingClientRect();
+      const size = Math.max(240, Math.floor(rect.width));
+      canvas.width = size;
+      canvas.height = size;
+
+      const ctx = canvas.getContext('2d');
+      const mid = size / 2;
+      const range = 10; // Skala -10 sampai +10
+      const step = mid / range;
+
+      // Background gelap laut dalam
+      ctx.fillStyle = '#040914';
+      ctx.fillRect(0, 0, size, size);
+
+      // Grid halus
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+      ctx.lineWidth = 1;
+      for (let i = -range; i <= range; i++) {
+        const pos = mid + i * step;
+        ctx.beginPath();
+        ctx.moveTo(pos, 0);
+        ctx.lineTo(pos, size);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, pos);
+        ctx.lineTo(size, pos);
+        ctx.stroke();
+      }
+
+      // Sumbu X dan Sumbu Y utama
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, mid);
+      ctx.lineTo(size, mid);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(mid, 0);
+      ctx.lineTo(mid, size);
+      ctx.stroke();
+
+      // Label Sumbu
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('X', size - 14, mid - 6);
+      ctx.fillText('Y', mid + 6, 14);
+      ctx.fillText('0', mid + 4, mid + 12);
+
+      // Ambil titik dari soal aktif
+      const q = LEVELS[gameState.levelIndex].questions[gameState.questionIndex];
+      if (!q) return;
+
+      const toCanvasX = x => mid + Math.max(-9.2, Math.min(9.2, x)) * step;
+      const toCanvasY = y => mid - Math.max(-9.2, Math.min(9.2, y)) * step;
+
+      const sx = toCanvasX(q.startPoint.x);
+      const sy = toCanvasY(q.startPoint.y);
+
+      // Jika jawaban benar, gambar garis lintasan & titik bayangan
+      if (showShadowPoint) {
+        const ex = toCanvasX(q.endPoint.x);
+        const ey = toCanvasY(q.endPoint.y);
+
+        // Garis putus-putus transformasi
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.restore();
+
+        // Titik Bayangan (Zamrud)
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(ex, ey, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ecfdf5';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText(`Bayangan(${q.endPoint.x},${q.endPoint.y})`, Math.min(size - 95, Math.max(8, ex - 25)), Math.max(16, ey - 12));
+      }
+
+      // Titik Awal Naga (Emas)
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde68a';
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText(`Awal(${q.startPoint.x},${q.startPoint.y})`, Math.min(size - 85, Math.max(8, sx - 20)), Math.min(size - 8, sy + 18));
+    }
+
+    // Redraw canvas saat ukuran layar berubah
+    window.addEventListener('resize', () => {
+      if (currentPage === 4) {
+        drawCartesianBoard(false);
+      }
+    });
+
+    window.onload = function () {
+      // Siapkan halaman awal
+      navigateTo(1);
+    };
+  </script>
+</body>
+</html>
